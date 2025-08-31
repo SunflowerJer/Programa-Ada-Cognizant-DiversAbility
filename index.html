@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>ADABUSTER - Catálogo de Filmes ou Séries</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="logo">ADABUSTER</span>
+    <span class="titulo">Catálogo de Filmes ou Séries</span>
+  </nav>
+  <div class="container-fluid p-0">
+    <div class="row g-0">
+      <aside class="sidebar col-md-3 col-lg-2">
+        <div class="secao-cadastro">
+          <button id="botaoAbrirModal" class="btn-adabuster mb-2">+ Cadastrar Filme ou Série</button>
+        </div>
+        <hr class="divisor">
+        <div class="secao-busca">
+          <label for="input-busca" class="rotulo-grupo">Buscar por nome</label>
+          <input type="text" id="input-busca" placeholder="Ex: Brilho Eterno de Uma Mente Sem Lembranças" class="campo-busca">
+          <button class="btn-adabuster-filtro" onclick="buscarPorNome()">Buscar</button>
+        </div>
+        <hr class="divisor">
+        <div class="secao-filtros">
+          <h3>Filtros</h3>
+          <button class="btn-adabuster-filtro" onclick="filtrarMelhores()">Avaliação &gt; que 6</button>
+          <button class="btn-adabuster-filtro" onclick="filtrarStreaming()">Streaming</button>
+          <button class="btn-adabuster-filtro" onclick="mostrarMaiorOuMenor('maior')">Maior Duração</button>
+          <button class="btn-adabuster-filtro" onclick="mostrarMaiorOuMenor('menor')">Menor Duração</button>
+          <button class="btn-adabuster-filtro" onclick="mostrarMedia()">Média das Avaliações</button>
+          <button class="btn-adabuster-filtro" onclick="renderizarCatalogo()">Mostrar Todos</button>
+        </div>
+      </aside>
+      <main class="col-md-9 col-lg-10 py-4 px-4">
+        <h1 class="mb-4">Catálogo</h1>
+        <div id="feedback-catalogo"></div>
+        <div id="lista-catalogo"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-cadastro" class="modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content modal-adabuster">
+        <div class="modal-header">
+          <h2 class="modal-title" id="titulo-modal">Cadastrar Filme ou Série</h2>
+          <button type="button" class="btn-close" id="fecharModal"></button>
+        </div>
+        <form id="formulario-cadastro" class="modal-body">
+          <div id="mensagem-erro" class="mensagem-erro"></div>
+          <input type="hidden" id="indice-edicao">
+          <label>Nome:</label>
+            <input type="text" id="input-nome" maxlength="60" required>
+          <label>Diretor:</label>
+            <input type="text" id="input-diretor" maxlength="60" required>
+          <label>Avaliação (0 a 10):</label>
+            <div id="avaliacao-estrelas" class="estrelas"></div>
+            <input type="hidden" id="input-avaliacao" required>
+          <label>Data de Lançamento:</label>
+            <input type="date" id="input-data" required min="1888-01-01">
+          <label>Duração (minutos):</label>
+            <input type="number" id="input-duracao" min="1" required>
+          <label>Disponível em Streaming?</label>
+            <select id="input-streaming" required>
+              <option value="">Selecione</option>
+              <option value="true">Sim</option>
+              <option value="false">Não</option>
+            </select>
+          <label>Link do Poster (opcional):</label>
+            <input type="url" id="input-poster" placeholder="https://...">
+          <div class="botoes-modal">
+            <button type="button" id="botaoCancelar" class="btn-adabuster-filtro">Cancelar</button>
+            <button type="submit" id="botaoSalvar" class="btn-adabuster">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
